@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Files — MiniCloud{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>My Files</h1>
+
+    <form method="GET" action="{{ url_for('file.list_files') }}" class="search-bar">
+        <input type="text" name="q" placeholder="Search by filename or type..." value="{{ query or '' }}">
+        <button type="submit" class="btn btn-outline">Search</button>
+    </form>
+
+    <div class="filter-tabs">
+        <a href="{{ url_for('file.list_files') }}" class="{{ 'active' if not active_type else '' }}">All</a>
+        <a href="{{ url_for('file.list_files', type='pdf') }}" class="{{ 'active' if active_type == 'pdf' else '' }}">PDF</a>
+        <a href="{{ url_for('file.list_files', type='docx') }}" class="{{ 'active' if active_type == 'docx' else '' }}">Document</a>
+        <a href="{{ url_for('file.list_files', type='png') }}" class="{{ 'active' if active_type == 'png' else '' }}">Image (PNG)</a>
+        <a href="{{ url_for('file.list_files', type='jpg') }}" class="{{ 'active' if active_type == 'jpg' else '' }}">Image (JPG)</a>
+        <a href="{{ url_for('file.list_files', type='zip') }}" class="{{ 'active' if active_type == 'zip' else '' }}">ZIP</a>
+    </div>
+
+    {% if files %}
+    <table class="file-table">
+        <thead>
+            <tr><th>File Name</th><th>Type</th><th>Size</th><th>Uploaded</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for f in files %}
+            <tr>
+                <td>{{ f.original_filename }}</td>
+                <td><span class="badge">{{ f.file_type }}</span></td>
+                <td>{{ format_size(f.file_size) }}</td>
+                <td>{{ f.upload_date }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('file.download', file_id=f.file_id) }}" class="btn btn-sm btn-outline">Download</a>
+                    <form method="POST" action="{{ url_for('file.delete', file_id=f.file_id) }}" class="inline-form"
+                          onsubmit="return confirm('Delete {{ f.original_filename }}? This cannot be undone.');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="empty-state">No files found. <a href="{{ url_for('file.upload') }}">Upload one</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

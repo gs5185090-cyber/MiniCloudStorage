@@ -1,0 +1,34 @@
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 16px 20px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: var(--card-bg);
+        border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-container { flex-wrap: wrap; position: relative; }
+
+    .hero h1 { font-size: 1.8rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+
+    .feature-grid, .pricing-grid { grid-template-columns: 1fr; }
+
+    .stat-cards { grid-template-columns: 1fr 1fr; }
+
+    .file-table th, .file-table td { padding: 8px 10px; font-size: 0.85rem; }
+}

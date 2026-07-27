@@ -1,0 +1,8 @@
+2026-07-22 12:12:56 [ERROR] UNHANDLED EXCEPTION: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`mini_cloud_storage`.`users`, CONSTRAINT `fk_users_role` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+2026-07-22 12:14:33 [ERROR] UNHANDLED EXCEPTION: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`mini_cloud_storage`.`users`, CONSTRAINT `fk_users_role` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+2026-07-22 12:24:23 [INFO] REGISTER: new account 'gowri5090' created.
+2026-07-22 12:24:32 [INFO] LOGIN: user 'gowri5090' logged in.
+2026-07-22 12:25:42 [INFO] UPLOAD: user 'gowri5090' uploaded file_id=1.
+2026-07-22 12:28:02 [INFO] DELETE: user 'gowri5090' deleted file_id=1.
+2026-07-22 12:28:10 [INFO] LOGOUT: user 'gowri5090' logged out.
+2026-07-22 12:31:30 [INFO] LOGIN: user 'gowri5090' logged in.

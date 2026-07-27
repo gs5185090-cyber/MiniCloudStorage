@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}MiniCloud — Simple, Secure File Storage{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Your files. Anywhere. Anytime.</h1>
+    <p>MiniCloud is a lightweight cloud storage app — upload, organize, and access your files from any device.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Get Started Free</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Log In</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📤</div>
+            <h3>Easy Uploads</h3>
+            <p>Drag, drop, and store PDFs, images, documents, and archives up to 20 MB.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure by Design</h3>
+            <p>Passwords are hashed, sessions are protected, and your files are only ever yours.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Search &amp; Filter</h3>
+            <p>Find any file instantly by name, type, or upload date.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Usage Dashboard</h3>
+            <p>Track your storage usage and recent activity at a glance.</p>
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <h2>Why MiniCloud</h2>
+    <ul class="benefits-list">
+        <li>✔ Access your files from any browser, any device</li>
+        <li>✔ Role-based access — separate user and admin experiences</li>
+        <li>✔ Clean, responsive interface that works on desktop and mobile</li>
+        <li>✔ Full control — delete or update your files anytime</li>
+    </ul>
+</section>
+
+<section class="pricing">
+    <h2>Simple Pricing</h2>
+    <div class="pricing-grid">
+        <div class="price-card">
+            <h3>Free</h3>
+            <p class="price">$0<span>/mo</span></p>
+            <ul>
+                <li>1 GB storage</li>
+                <li>20 MB max file size</li>
+                <li>Basic support</li>
+            </ul>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Start Free</a>
+        </div>
+        <div class="price-card featured">
+            <h3>Pro</h3>
+            <p class="price">$9<span>/mo</span></p>
+            <ul>
+                <li>50 GB storage</li>
+                <li>Priority support</li>
+                <li>Version history</li>
+            </ul>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Go Pro</a>
+        </div>
+        <div class="price-card">
+            <h3>Team</h3>
+            <p class="price">$29<span>/mo</span></p>
+            <ul>
+                <li>500 GB shared storage</li>
+                <li>Team management</li>
+                <li>Admin dashboard</li>
+            </ul>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Contact Sales</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — MiniCloud{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Admin Dashboard</h1>
+
+    <div class="stat-cards">
+        <div class="stat-card">
+            <p class="stat-label">Total Users</p>
+            <p class="stat-value">{{ stats.total_users }}</p>
+        </div>
+        <div class="stat-card">
+            <p class="stat-label">Total Files</p>
+            <p class="stat-value">{{ stats.total_files }}</p>
+        </div>
+        <div class="stat-card">
+            <p class="stat-label">Storage Used</p>
+            <p class="stat-value">{{ storage_used_fmt }}</p>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-outline">Manage Users</a>
+        <a href="{{ url_for('admin.files') }}" class="btn btn-outline">Manage Files</a>
+    </div>
+
+    <h2>Recent Uploads (Platform-wide)</h2>
+    {% if recent_files %}
+    <table class="file-table">
+        <thead>
+            <tr><th>File Name</th><th>Owner</th><th>Type</th><th>Size</th><th>Uploaded</th></tr>
+        </thead>
+        <tbody>
+            {% for f in recent_files %}
+            <tr>
+                <td>{{ f.original_filename }}</td>
+                <td>{{ f.owner_username }}</td>
+                <td><span class="badge">{{ f.file_type }}</span></td>
+                <td>{{ format_size(f.file_size) }}</td>
+                <td>{{ f.upload_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="empty-state">No files uploaded yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

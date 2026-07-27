@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Upload — MiniCloud{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Upload a File</h1>
+    <form method="POST" action="{{ url_for('file.upload') }}" enctype="multipart/form-data" class="upload-card" id="uploadForm">
+        <label for="file">Choose a file (PDF, DOCX, PNG, JPG, ZIP — max 20 MB)</label>
+        <input type="file" id="file" name="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.zip" required>
+        <p id="fileError" class="field-error"></p>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+<script>attachUploadValidation('uploadForm', 'file', 'fileError');</script>
+{% endblock %}

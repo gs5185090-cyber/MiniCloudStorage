@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — MiniCloud{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome back, {{ session.get('username') }} 👋</h1>
+
+    <div class="stat-cards">
+        <div class="stat-card">
+            <p class="stat-label">Storage Used</p>
+            <p class="stat-value">{{ storage_used }}</p>
+        </div>
+        <div class="stat-card">
+            <p class="stat-label">Total Files</p>
+            <p class="stat-value">{{ total_files }}</p>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('file.upload') }}" class="btn btn-primary">📤 Upload File</a>
+        <a href="{{ url_for('user.profile') }}" class="btn btn-outline">👤 Edit Profile</a>
+    </div>
+
+    <h2>Recent Uploads</h2>
+    {% if recent_files %}
+    <table class="file-table">
+        <thead>
+            <tr><th>File Name</th><th>Type</th><th>Size</th><th>Uploaded</th></tr>
+        </thead>
+        <tbody>
+            {% for f in recent_files %}
+            <tr>
+                <td>{{ f.original_filename }}</td>
+                <td><span class="badge">{{ f.file_type }}</span></td>
+                <td>{{ format_size(f.file_size) }}</td>
+                <td>{{ f.upload_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="empty-state">No files uploaded yet. <a href="{{ url_for('file.upload') }}">Upload your first file</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

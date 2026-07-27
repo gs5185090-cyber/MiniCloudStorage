@@ -1,0 +1,8 @@
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+.auth-card h2 { margin-top: 0; text-align: center; }
+.auth-switch { text-align: center; margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); }
+.auth-switch a { color: var(--primary); font-weight: 600; text-decoration: none; }
